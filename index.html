@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SURYA ONLINE COACHING - MSBTE BEE MCQ Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #E65100;
+  --primary-light: #FF8F00;
+  --primary-dark: #BF360C;
+  --accent: #FFB300;
+  --accent-light: #FFD54F;
+  --gold: #FFC107;
+  --bg: #FFFAF5;
+  --bg-card: #FFFFFF;
+  --text: #1A1A2E;
+  --text-secondary: #4A4A6A;
+  --green: #2E7D32;
+  --green-light: #E8F5E9;
+  --red: #C62828;
+  --red-light: #FFEBEE;
+  --blue: #1565C0;
+  --blue-light: #E3F2FD;
+  --border: #FFE0B2;
+  --shadow: 0 2px 12px rgba(230,81,0,0.1);
+  --shadow-lg: 0 8px 32px rgba(230,81,0,0.15);
+  --radius: 12px;
+  --font: 'Poppins', sans-serif;
+}
+.dark {
+  --bg: #0D1117;
+  --bg-card: #161B22;
+  --text: #E6EDF3;
+  --text-secondary: #8B949E;
+  --border: #30363D;
+  --shadow: 0 2px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+  --green-light: #1B3A1E;
+  --red-light: #3A1B1B;
+  --blue-light: #1B2A3A;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+/* HEADER */
+.brand-header {
+  background: linear-gradient(135deg, #E65100 0%, #FF8F00 30%, #FFB300 60%, #FF6F00 100%);
+  padding: 20px 16px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.brand-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+  animation: sunRays 8s linear infinite;
+}
+@keyframes sunRays { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.sun-icon {
+  width: 60px; height: 60px;
+  margin: 0 auto 8px;
+  position: relative;
+  z-index: 1;
+}
+.sun-icon svg { width: 100%; height: 100%; filter: drop-shadow(0 0 12px rgba(255,255,255,0.6)); }
+.brand-name {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #FFF;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+}
+.brand-sub {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #FFF8E1;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+.credits-box {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 14px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 1;
+  color: #FFF;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.credits-box strong { font-weight: 700; font-size: 0.9rem; }
+
+/* TOOLBAR */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-card);
+  border-bottom: 2px solid var(--border);
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 40px;
+}
+.toolbar-btn:hover { transform: translateY(-1px); }
+.toolbar-btn.primary { background: var(--primary); color: #FFF; }
+.toolbar-btn.primary:hover { background: var(--primary-dark); }
+.toolbar-btn.outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.toolbar-btn.outline:hover { background: var(--primary); color: #FFF; }
+.toolbar-btn.ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+.toolbar-btn.ghost:hover { background: var(--border); }
+.score-display {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.score-display span { color: var(--primary); font-size: 1.1rem; }
+.progress-bar-wrap {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* CHAPTER TABS */
+.chapter-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.chapter-tabs::-webkit-scrollbar { display: none; }
+.ch-tab {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border: 2px solid var(--border);
+  border-radius: 25px;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  white-space: nowrap;
+  min-height: 40px;
+}
+.ch-tab:hover { border-color: var(--primary); color: var(--primary); }
+.ch-tab.active {
+  background: var(--primary);
+  color: #FFF;
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(230,81,0,0.3);
+}
+
+/* SEARCH */
+.search-wrap {
+  padding: 8px 12px;
+  background: var(--bg);
+}
+.search-input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border: 2px solid var(--border);
+  border-radius: 25px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  background: var(--bg-card);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--primary); }
+.search-icon {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+.search-wrap { position: relative; }
+
+/* CHAPTER CONTENT */
+.chapter-section {
+  display: none;
+  padding: 16px 12px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.chapter-section.active { display: block; }
+.chapter-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--accent);
+}
+.chapter-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.chapter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* MCQ CARD */
+.mcq-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s;
+}
+.mcq-card:hover { border-color: var(--accent); }
+.mcq-card.bookmarked { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255,193,7,0.3); }
+.mcq-card.correct { border-color: var(--green); }
+.mcq-card.wrong { border-color: var(--red); }
+.mcq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.q-number {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #FFF;
+  background: var(--primary);
+  padding: 2px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.bookmark-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  padding: 4px;
+  min-width: 36px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.bookmark-btn:hover { color: var(--gold); background: rgba(255,193,7,0.1); }
+.bookmark-btn.active { color: var(--gold); }
+.q-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.options-list { list-style: none; }
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 44px;
+  font-size: 0.9rem;
+}
+.option-item:hover { border-color: var(--primary-light); background: rgba(230,81,0,0.04); }
+.option-item.selected { border-color: var(--primary); background: rgba(230,81,0,0.08); font-weight: 600; }
+.option-item.correct-opt { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 600; }
+.option-item.wrong-opt { border-color: var(--red); background: var(--red-light); color: var(--red); }
+.option-letter {
+  font-weight: 700;
+  min-width: 20px;
+  color: var(--primary);
+}
+.answer-section {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--green-light);
+  border-left: 4px solid var(--green);
+  display: none;
+  font-size: 0.88rem;
+}
+.answer-section.show { display: block; }
+.answer-label { font-weight: 700; color: var(--green); }
+.explanation { color: var(--text-secondary); margin-top: 4px; font-style: italic; }
+
+/* FOOTER CREDITS */
+.footer-credits {
+  background: linear-gradient(135deg, #E65100, #FF8F00);
+  color: #FFF;
+  text-align: center;
+  padding: 24px 16px;
+  margin-top: 40px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.footer-credits strong { font-size: 1rem; }
+
+/* BACK TO TOP */
+.back-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #FFF;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  transition: transform 0.2s;
+}
+.back-top:hover { transform: scale(1.1); }
+.back-top.show { display: flex; }
+
+/* PRINT */
+@media print {
+  .toolbar, .chapter-tabs, .search-wrap, .back-top, .chapter-actions, .bookmark-btn { display: none !important; }
+  .brand-header { background: #E65100 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .chapter-section { display: block !important; page-break-before: always; }
+  .mcq-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  .answer-section { display: block !important; background: #E8F5E9 !important; }
+  body { font-size: 10pt; }
+  .option-item { border: 1px solid #ddd; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .brand-name { font-size: 1.5rem; letter-spacing: 1px; }
+  .brand-sub { font-size: 0.85rem; }
+  .credits-box { font-size: 0.75rem; padding: 10px 12px; }
+  .chapter-title { font-size: 1.2rem; }
+  .q-text { font-size: 0.9rem; }
+  .option-item { font-size: 0.85rem; padding: 8px 10px; }
+  .toolbar-btn { padding: 6px 10px; font-size: 0.75rem; }
+  .score-display { font-size: 0.75rem; }
+  .ch-tab { padding: 6px 12px; font-size: 0.75rem; }
+}
+@media (min-width: 768px) {
+  .brand-header { padding: 30px 24px 36px; }
+  .brand-name { font-size: 2.5rem; }
+  .chapter-section { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="brand-header">
+  <div class="sun-icon">
+    <svg viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="22" fill="#FFF" opacity="0.9"/>
+      <g stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.7">
+        <line x1="50" y1="8" x2="50" y2="20"/>
+        <line x1="50" y1="80" x2="50" y2="92"/>
+        <line x1="8" y1="50" x2="20" y2="50"/>
+        <line x1="80" y1="50" x2="92" y2="50"/>
+        <line x1="20" y1="20" x2="28" y2="28"/>
+        <line x1="72" y1="72" x2="80" y2="80"/>
+        <line x1="80" y1="20" x2="72" y2="28"/>
+        <line x1="28" y1="72" x2="20" y2="80"/>
+      </g>
+    </svg>
+  </div>
+  <div class="brand-name">SURYA ONLINE COACHING</div>
+  <div class="brand-sub">MSBTE Diploma - BEE MCQ Bank</div>
+  <div class="credits-box">
+    <strong>Designed By</strong><br>
+    Mr. Gaurav Ashok Ghodake<br>
+    Research Scholar<br>
+    M.Tech in Computer Science &amp; Engineering<br>
+    Government College of Engineering, Karad<br>
+    Contact: 9579006705
+  </div>
+</header>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <button class="toolbar-btn primary" onclick="showAllAnswers()">👁 Show All</button>
+  <button class="toolbar-btn outline" onclick="hideAllAnswers()">🙈 Hide All</button>
+  <button class="toolbar-btn ghost" onclick="resetAll()">🔄 Reset</button>
+  <button class="toolbar-btn ghost" onclick="toggleDark()">🌙 Dark</button>
+  <button class="toolbar-btn ghost" onclick="window.print()">🖨 Print</button>
+  <div class="score-display">
+    Score: <span id="scoreCorrect">0</span>/<span id="scoreTotal">0</span>
+  </div>
+</div>
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input type="text" class="search-input" placeholder="Search questions..." oninput="searchQuestions(this.value)">
+</div>
+
+<!-- CHAPTER TABS -->
+<nav class="chapter-tabs" id="chapterTabs">
+  <button class="ch-tab active" onclick="switchChapter(0)">Ch 1: Fundamentals</button>
+  <button class="ch-tab" onclick="switchChapter(1)">Ch 2: AC Circuits</button>
+  <button class="ch-tab" onclick="switchChapter(2)">Ch 3: Machines</button>
+  <button class="ch-tab" onclick="switchChapter(3)">Ch 4: Safety</button>
+  <button class="ch-tab" onclick="switchChapter(4)">Ch 5: Diodes</button>
+  <button class="ch-tab" onclick="switchChapter(5)">Ch 6: Transistors</button>
+</nav>
+
+<!-- CHAPTERS -->
+<main id="chaptersContainer"></main>
+
+<!-- FOOTER -->
+<footer class="footer-credits">
+  <strong>SURYA ONLINE COACHING</strong><br>
+  MSBTE Diploma - BEE MCQ Bank<br><br>
+  <strong>Designed By</strong><br>
+  Mr. Gaurav Ashok Ghodake<br>
+  Research Scholar | M.Tech in CSE<br>
+  Government College of Engineering, Karad<br>
+  Contact: 9579006705
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+
+<script>
+// ===== MCQ DATA =====
+const chapters = [
+  {
+    title: "Chapter 1: Electrical Fundamentals",
+    desc: "Ohm's Law, Kirchhoff's Laws, Series/Parallel circuits, Resistance, EMF, Network Theorems, Magnetic circuits, Faraday's Law, Lenz's Law, Electromagnetic Induction",
+    questions: [
+      {q:"Ohm's law states that the current through a conductor is directly proportional to the ______ across it.",o:["Resistance","Voltage","Power","Charge"],a:1,e:"V = IR, so I is proportional to V (voltage)."},
+      {q:"Ohm's law is expressed as:",o:["V = IR","V = I/R","V = R/I","I = VR"],a:0,e:"V = IR is the correct Ohm's law expression."},
+      {q:"If V = 10V and R = 5Ω, the current I is:",o:["2A","0.5A","50A","15A"],a:0,e:"I = V/R = 10/5 = 2A."},
+      {q:"The SI unit of resistance is:",o:["Ampere","Volt","Ohm","Watt"],a:2,e:"Resistance is measured in Ohms (Ω)."},
+      {q:"Kirchhoff's Current Law (KCL) is based on conservation of:",o:["Energy","Charge","Momentum","Power"],a:1,e:"KCL states sum of currents at a node = 0 (charge conservation)."},
+      {q:"Kirchhoff's Voltage Law (KVL) is based on conservation of:",o:["Charge","Energy","Momentum","Current"],a:1,e:"KVL states sum of voltages in a loop = 0 (energy conservation)."},
+      {q:"KCL is applied at a:",o:["Closed loop","Junction/node","Open circuit","Battery"],a:1,e:"KCL applies at a junction/node where currents meet."},
+      {q:"In a series circuit, which quantity remains the same through all components?",o:["Voltage","Current","Resistance","Power"],a:1,e:"In series, current is same through all components."},
+      {q:"In a parallel circuit, which quantity remains the same across all branches?",o:["Current","Resistance","Voltage","Conductance"],a:2,e:"In parallel, voltage is same across all branches."},
+      {q:"Three resistors 2Ω, 3Ω, 5Ω are in series. Total resistance is:",o:["1Ω","10Ω","0.83Ω","30Ω"],a:1,e:"Series: R = R1+R2+R3 = 2+3+5 = 10Ω."},
+      {q:"Three resistors 6Ω, 3Ω, 2Ω are in parallel. Total resistance is:",o:["11Ω","1Ω","3Ω","0.67Ω"],a:1,e:"1/R = 1/6+1/3+1/2 = 1/6+2/6+3/6 = 6/6 = 1, R = 1Ω."},
+      {q:"The equivalent resistance of two equal resistors R in parallel is:",o:["2R","R","R/2","R/4"],a:2,e:"R_eq = R×R/(R+R) = R²/2R = R/2."},
+      {q:"EMF stands for:",o:["Electromagnetic Force","Electromotive Force","Electron Motion Force","Electrical Magnetic Field"],a:1,e:"EMF = Electromotive Force, the voltage generated by a source."},
+      {q:"The difference between EMF and terminal voltage of a cell is due to:",o:["External resistance","Internal resistance","Load current","Temperature"],a:1,e:"V = E - Ir, where r is internal resistance."},
+      {q:"A cell has EMF 12V and internal resistance 2Ω. If external resistance is 10Ω, the terminal voltage is:",o:["12V","10V","8V","14V"],a:1,e:"I = 12/(2+10) = 1A, V = 12 - 1×2 = 10V."},
+      {q:"Thevenin's theorem replaces a network with:",o:["A current source and parallel resistance","A voltage source and series resistance","Two voltage sources","A voltage source and parallel resistance"],a:1,e:"Thevenin: Vth in series with Rth."},
+      {q:"Norton's theorem replaces a network with:",o:["A voltage source and series resistance","A current source and series resistance","A current source and parallel resistance","Two current sources"],a:2,e:"Norton: In in parallel with Rn."},
+      {q:"In Thevenin's theorem, Rth is found by:",o:["Short circuiting voltage sources","Open circuiting current sources","Both a and b","Neither a nor b"],a:2,e:"Rth: replace V sources by short, I sources by open, then find resistance."},
+      {q:"The Superposition theorem is applicable to ______ circuits.",o:["Non-linear","Linear","Digital","Power"],a:1,e:"Superposition applies only to linear circuits."},
+      {q:"According to Superposition theorem, the response is the ______ of responses due to each source.",o:["Product","Algebraic sum","Difference","Ratio"],a:1,e:"Total response = algebraic sum of individual responses."},
+      {q:"Magnetic flux is measured in:",o:["Henry","Weber","Tesla","Ampere-turns"],a:1,e:"Magnetic flux φ is measured in Weber (Wb)."},
+      {q:"Magnetic flux density B is measured in:",o:["Weber","Henry","Tesla","Ampere"],a:2,e:"B = φ/A, unit is Tesla (T) or Wb/m²."},
+      {q:"Reluctance in a magnetic circuit is analogous to ______ in an electric circuit.",o:["Conductance","Resistance","Current","Voltage"],a:1,e:"Reluctance opposes magnetic flux, similar to resistance opposing current."},
+      {q:"Permeability is analogous to ______ in an electric circuit.",o:["Resistivity","Conductivity","Resistance","Voltage"],a:1,e:"Permeability allows flux, like conductivity allows current."},
+      {q:"Faraday's law of electromagnetic induction states that EMF is proportional to:",o:["Magnetic flux","Rate of change of flux","Resistance","Current"],a:1,e:"e = -N(dφ/dt), EMF ∝ rate of change of flux."},
+      {q:"Lenz's law gives the ______ of induced EMF.",o:["Magnitude","Direction","Frequency","Phase"],a:1,e:"Lenz's law: induced EMF opposes the change causing it (direction)."},
+      {q:"The negative sign in Faraday's law represents:",o:["Magnitude of EMF","Lenz's law","Ohm's law","Kirchhoff's law"],a:1,e:"The negative sign indicates the opposing nature (Lenz's law)."},
+      {q:"Self-inductance is measured in:",o:["Farad","Henry","Weber","Tesla"],a:1,e:"Self-inductance L is measured in Henry (H)."},
+      {q:"Mutual inductance between two coils depends on:",o:["Resistance of coils","Number of turns, area, permeability","Current only","Voltage only"],a:1,e:"M depends on N1, N2, area, and permeability of the core."},
+      {q:"Coefficient of coupling k = 1 means:",o:["No coupling","Loose coupling","Tight coupling","Zero flux leakage"],a:3,e:"k=1 means all flux links both coils (tight/unity coupling)."},
+      {q:"Fleming's Right Hand Rule is used for:",o:["Motors","Generators","Transformers","Rectifiers"],a:1,e:"Fleming's Right Hand Rule determines direction of induced EMF in generators."},
+      {q:"Fleming's Left Hand Rule is used for:",o:["Generators","Motors","Transformers","Capacitors"],a:1,e:"Fleming's Left Hand Rule determines direction of force on a conductor in motors."},
+      {q:"A conductor of length 0.5m moves at 4m/s perpendicular to B = 2T. Induced EMF is:",o:["4V","2V","1V","8V"],a:0,e:"e = Blv = 2×0.5×4 = 4V."},
+      {q:"The total resistance of N equal resistors R in series is:",o:["R/N","NR","R","N²R"],a:1,e:"Series: R_total = NR."},
+      {q:"The total resistance of N equal resistors R in parallel is:",o:["NR","R/N","N/R","R×N"],a:1,e:"Parallel: R_total = R/N."},
+      {q:"Current division rule is used in ______ circuits.",o:["Series","Parallel","Mixed","None"],a:1,e:"Current divides in inverse ratio of resistances in parallel."},
+      {q:"Voltage division rule is used in ______ circuits.",o:["Series","Parallel","Mixed","None"],a:0,e:"Voltage divides in direct ratio of resistances in series."},
+      {q:"Two resistors 4Ω and 6Ω in series across 20V. Voltage across 6Ω is:",o:["8V","12V","10V","6V"],a:1,e:"V6 = 20×6/(4+6) = 12V (voltage divider)."},
+      {q:"Two resistors 3Ω and 6Ω in parallel. Current through 6Ω if total current is 9A:",o:["6A","3A","4.5A","9A"],a:1,e:"I6 = 9×3/(3+6) = 3A (current divider)."},
+      {q:"The concept of mesh analysis is based on:",o:["KCL","KVL","Ohm's law","Thevenin's theorem"],a:1,e:"Mesh analysis applies KVL to independent loops."},
+      {q:"Nodal analysis is based on:",o:["KVL","KCL","Ohm's law","Norton's theorem"],a:1,e:"Nodal analysis applies KCL at each node."},
+      {q:"Maximum power transfer theorem states max power is delivered when RL equals:",o:["Rth","2Rth","Rth/2","∞"],a:0,e:"Max power when load resistance = internal/Thevenin resistance."},
+      {q:"When RL = Rth = 10Ω and Vth = 20V, maximum power transferred is:",o:["10W","20W","5W","40W"],a:0,e:"Pmax = Vth²/(4×Rth) = 400/40 = 10W."},
+      {q:"Magnetomotive force (MMF) is measured in:",o:["Weber","Ampere-turns","Tesla","Henry"],a:1,e:"MMF = NI, unit is Ampere-turns (AT)."},
+      {q:"B/H is called:",o:["Reluctance","Permeability","Flux","MMF"],a:1,e:"Permeability μ = B/H."},
+      {q:"An inductor stores energy in its:",o:["Electric field","Magnetic field","Capacitive field","Resistive field"],a:1,e:"Inductor stores energy in magnetic field: E = ½LI²."},
+      {q:"Energy stored in a 2H inductor carrying 5A current is:",o:["25J","10J","50J","5J"],a:0,e:"E = ½LI² = ½×2×25 = 25J."},
+      {q:"The unit of conductance is:",o:["Ohm","Siemens","Henry","Farad"],a:1,e:"Conductance G = 1/R, unit is Siemens (S)."},
+      {q:"Eddy current losses are reduced by using:",o:["Solid core","Laminated core","Air core","Copper core"],a:1,e:"Laminated core reduces eddy currents by increasing resistance to their path."},
+      {q:"Hysteresis loss depends on:",o:["Frequency only","Area of B-H loop","Current only","Voltage only"],a:1,e:"Hysteresis loss ∝ area of B-H loop × frequency."}
+    ]
+  },
+  {
+    title: "Chapter 2: AC Circuits",
+    desc: "Sinusoidal AC, RMS/Average/Peak values, Form Factor, Peak Factor, Phasor diagrams, Pure R/L/C circuits, RL/RC/RLC circuits, Impedance, Power Factor, Resonance, Three-phase systems, Star/Delta",
+    questions: [
+      {q:"The RMS value of a sinusoidal AC is _____ times its peak value.",o:["0.637","0.707","1.414","1.11"],a:1,e:"Irms = Im/√2 = 0.707 × Im."},
+      {q:"The average value of a sinusoidal AC over one full cycle is:",o:["0.637Im","0.707Im","Zero","Im"],a:2,e:"Over a full cycle, positive and negative halves cancel out → average = 0."},
+      {q:"The average value of a sinusoidal AC over half cycle is:",o:["0.637Im","0.707Im","0.5Im","Im"],a:0,e:"Iavg (half cycle) = 2Im/π = 0.637Im."},
+      {q:"Form factor of a sinusoidal wave is:",o:["1.414","1.11","0.707","0.637"],a:1,e:"Form Factor = Irms/Iavg = 0.707/0.637 = 1.11."},
+      {q:"Peak factor (crest factor) of a sinusoidal wave is:",o:["1.11","1.414","0.707","2"],a:1,e:"Peak Factor = Im/Irms = 1/0.707 = 1.414."},
+      {q:"If peak voltage is 311V, the RMS voltage is:",o:["220V","311V","440V","155V"],a:0,e:"Vrms = 311/√2 ≈ 220V."},
+      {q:"The frequency of AC supply in India is:",o:["50 Hz","60 Hz","100 Hz","25 Hz"],a:0,e:"India uses 50 Hz AC supply."},
+      {q:"In a pure resistive AC circuit, the phase difference between voltage and current is:",o:["90°","45°","0°","180°"],a:2,e:"In pure R circuit, V and I are in phase (0°)."},
+      {q:"In a pure inductive AC circuit, current ______ voltage by 90°.",o:["Leads","Lags","Is in phase with","Leads by 45°"],a:1,e:"In pure L: I lags V by 90° (ELI)."},
+      {q:"In a pure capacitive AC circuit, current ______ voltage by 90°.",o:["Lags","Leads","Is in phase with","Lags by 45°"],a:1,e:"In pure C: I leads V by 90° (ICE)."},
+      {q:"Inductive reactance XL is given by:",o:["2πfL","1/2πfL","2πfC","1/2πfC"],a:0,e:"XL = 2πfL = ωL ohms."},
+      {q:"Capacitive reactance XC is given by:",o:["2πfC","1/2πfC","2πfL","1/2πfL"],a:1,e:"XC = 1/2πfC = 1/ωC ohms."},
+      {q:"Impedance Z in an RL series circuit is:",o:["R + XL","√(R² + XL²)","R × XL","√(R² - XL²)"],a:1,e:"Z = √(R² + XL²) for RL series."},
+      {q:"Impedance Z in an RC series circuit is:",o:["R + XC","√(R² + XC²)","R × XC","√(R² - XC²)"],a:1,e:"Z = √(R² + XC²) for RC series."},
+      {q:"Power factor is defined as:",o:["cos φ","sin φ","tan φ","sec φ"],a:0,e:"Power factor = cos φ = R/Z = True power/Apparent power."},
+      {q:"Active power is measured in:",o:["VA","VAR","Watts","Joules"],a:2,e:"Active (real) power P = VIcosφ, measured in Watts."},
+      {q:"Reactive power is measured in:",o:["Watts","VAR","VA","Joules"],a:1,e:"Reactive power Q = VIsinφ, measured in VAR."},
+      {q:"Apparent power is measured in:",o:["Watts","VAR","VA","Joules"],a:2,e:"Apparent power S = VI, measured in VA."},
+      {q:"The relation S² = P² + Q² represents:",o:["Power triangle","Impedance triangle","Voltage triangle","Current triangle"],a:0,e:"S² = P² + Q² is the power triangle relation."},
+      {q:"In a series RLC circuit at resonance, impedance is:",o:["Maximum","Zero","Equal to R","Equal to XL"],a:2,e:"At resonance, Z = R (minimum), XL = XC cancel out."},
+      {q:"Resonant frequency of series RLC circuit is:",o:["1/2π√(LC)","2π√(LC)","1/√(LC)","√(LC)/2π"],a:0,e:"f₀ = 1/(2π√(LC))."},
+      {q:"At series resonance, the power factor is:",o:["0","0.5","1","Lagging"],a:2,e:"At resonance, Z = R (purely resistive), so pf = 1 (unity)."},
+      {q:"Quality factor Q of a series RLC circuit is:",o:["R/ωL","ωL/R","1/ωL","ωC/R"],a:1,e:"Q = ωL/R = 1/(ωCR) at resonance."},
+      {q:"In a parallel RLC circuit at resonance, impedance is:",o:["Minimum","Zero","Maximum","Equal to R"],a:2,e:"Parallel resonance: impedance is maximum (anti-resonance)."},
+      {q:"In a 3-phase system, the phase sequence RYB means:",o:["R leads Y by 120°, Y leads B by 120°","R, Y, B are in phase","R lags Y by 120°","Phase difference is 180°"],a:0,e:"RYB sequence: each phase leads the next by 120°."},
+      {q:"In star connection, line voltage = _____ × phase voltage.",o:["1","√3","1/√3","3"],a:1,e:"VL = √3 × Vph (star connection)."},
+      {q:"In star connection, line current = _____ × phase current.",o:["1","√3","1/√3","3"],a:0,e:"IL = Iph (star connection)."},
+      {q:"In delta connection, line current = _____ × phase current.",o:["1","√3","1/√3","3"],a:1,e:"IL = √3 × Iph (delta connection)."},
+      {q:"In delta connection, line voltage = _____ × phase voltage.",o:["1","√3","1/√3","3"],a:0,e:"VL = Vph (delta connection)."},
+      {q:"Total power in a balanced 3-phase system is:",o:["3×Vph×Iph×cosφ","√3×VL×IL×cosφ","Both a and b","VL×IL×cosφ"],a:2,e:"P = 3VphIphcosφ = √3VLILcosφ (both are equivalent)."},
+      {q:"If Vph = 230V in star, VL is:",o:["230V","400V","133V","690V"],a:1,e:"VL = √3 × 230 ≈ 400V."},
+      {q:"The time period of a 50 Hz AC supply is:",o:["20 ms","10 ms","50 ms","100 ms"],a:0,e:"T = 1/f = 1/50 = 0.02s = 20ms."},
+      {q:"Angular frequency ω of 50 Hz AC is:",o:["50 rad/s","100π rad/s","2π rad/s","314 rad/s"],a:1,e:"ω = 2πf = 2π×50 = 100π ≈ 314 rad/s."},
+      {q:"An RL series circuit has R=3Ω, XL=4Ω. Impedance Z is:",o:["7Ω","5Ω","1Ω","12Ω"],a:1,e:"Z = √(3² + 4²) = √(9+16) = 5Ω."},
+      {q:"An RC series circuit has R=6Ω, XC=8Ω. Power factor is:",o:["0.8","0.6","1.0","0.75"],a:1,e:"Z = √(36+64) = 10, pf = R/Z = 6/10 = 0.6."},
+      {q:"Phase angle φ in RL circuit where R=3, XL=4 is:",o:["30°","37°","53°","45°"],a:2,e:"tanφ = XL/R = 4/3, φ = tan⁻¹(4/3) ≈ 53°."},
+      {q:"A series RLC circuit has R=10Ω, XL=50Ω, XC=50Ω. Impedance is:",o:["100Ω","50Ω","10Ω","0Ω"],a:2,e:"At resonance XL=XC, so Z = R = 10Ω."},
+      {q:"Bandwidth of a resonant circuit is:",o:["f₀/Q","Q/f₀","Q×f₀","f₀×2π"],a:0,e:"BW = f₀/Q for series RLC."},
+      {q:"If Q = 10 and f₀ = 1000 Hz, bandwidth is:",o:["100 Hz","10 Hz","10000 Hz","50 Hz"],a:0,e:"BW = 1000/10 = 100 Hz."},
+      {q:"The power consumed by a pure inductor is:",o:["Maximum","Minimum","Zero","Depends on frequency"],a:2,e:"Pure inductor: φ=90°, P=VIcos90° = 0 (no real power)."},
+      {q:"The power consumed by a pure capacitor is:",o:["Maximum","Minimum","Zero","Depends on frequency"],a:2,e:"Pure capacitor: φ=90°, P=VIcos90° = 0."},
+      {q:"The power consumed by a pure resistor is:",o:["Zero","VI","V²/R","Both b and c"],a:3,e:"In pure R: P = VI = I²R = V²/R (all real power)."},
+      {q:"The concept of phasor is used to represent:",o:["Only magnitude","Only phase","Both magnitude and phase","Neither"],a:2,e:"A phasor represents amplitude and phase of a sinusoidal quantity."},
+      {q:"In a 3-phase 4-wire system, the 4th wire is called:",o:["Phase wire","Neutral wire","Earth wire","Ground wire"],a:1,e:"The 4th wire is the neutral wire for returning unbalanced current."},
+      {q:"Two-wattmeter method is used to measure power in:",o:["Single phase only","3-phase 3-wire system","3-phase 4-wire system","DC circuits"],a:1,e:"Two-wattmeter method works for 3-phase 3-wire systems."},
+      {q:"Advantage of 3-phase over single-phase system:",o:["Less copper for same power","Constant power delivery","Both a and b","Neither a nor b"],a:2,e:"3-phase uses less conductor material and delivers constant instantaneous power."},
+      {q:"In star connection, the neutral point voltage is:",o:["VL","Vph","Zero (for balanced load)","√3 × Vph"],a:2,e:"For balanced load, neutral point voltage = 0."},
+      {q:"If P = 3000W, Q = 4000VAR, apparent power S is:",o:["7000 VA","5000 VA","1000 VA","2500 VA"],a:1,e:"S = √(3000² + 4000²) = √(9M + 16M) = √25M = 5000 VA."},
+      {q:"The phase angle between R-phase and Y-phase in 3-phase system is:",o:["90°","120°","180°","60°"],a:1,e:"Phase difference between any two phases = 120°."},
+      {q:"In an AC circuit, if cosφ = 0.8 lagging, the nature of the circuit is:",o:["Resistive","Capacitive","Inductive","Resonant"],a:2,e:"Lagging pf means current lags voltage → inductive circuit."}
+    ]
+  },
+  {
+    title: "Chapter 3: Transformers & Electrical Machines",
+    desc: "Transformer principle, EMF equation, Types, Losses, Efficiency, Auto-transformer, Instrument transformers, DC Motors, DC Generators, Induction Motors, Synchronous motors, Stepper motors",
+    questions: [
+      {q:"A transformer works on the principle of:",o:["Self-induction","Mutual induction","Electromagnetic induction","Electrostatic induction"],a:1,e:"Transformer works on mutual induction between primary and secondary."},
+      {q:"The EMF equation of a transformer is:",o:["E = 4.44 fNφ","E = 4.44 fNΦm","E = 2πfNΦ","E = fNΦ"],a:1,e:"E = 4.44fNΦm, where Φm is maximum flux."},
+      {q:"A transformer has 1000 primary turns and 100 secondary turns. The turns ratio is:",o:["10:1","1:10","100:1","1:100"],a:0,e:"Turns ratio = N1/N2 = 1000/100 = 10:1."},
+      {q:"If turns ratio is 10:1 and primary voltage is 2200V, secondary voltage is:",o:["220V","2200V","22V","22000V"],a:0,e:"V2 = V1 × N2/N1 = 2200 × 1/10 = 220V."},
+      {q:"A step-up transformer has:",o:["N1 > N2","N2 > N1","N1 = N2","No relation"],a:1,e:"Step-up: secondary has more turns (N2 > N1), voltage increases."},
+      {q:"Transformer core is laminated to reduce:",o:["Copper loss","Eddy current loss","Hysteresis loss","Windage loss"],a:1,e:"Lamination increases path resistance for eddy currents, reducing loss."},
+      {q:"Copper losses in a transformer depend on:",o:["Voltage","Frequency","Load current","Flux"],a:2,e:"Copper loss = I²R, depends on load current."},
+      {q:"Iron losses in a transformer depend on:",o:["Load current","Voltage and frequency","Power factor","Resistance"],a:1,e:"Iron losses (hysteresis + eddy) depend on flux/voltage and frequency."},
+      {q:"Efficiency of a transformer is maximum when:",o:["Copper loss = Iron loss","Copper loss = 0","Iron loss = 0","Load is maximum"],a:0,e:"Max efficiency when variable copper loss = constant iron loss."},
+      {q:"A transformer has 500W iron loss and 500W copper loss at half load. At full load copper loss is:",o:["500W","1000W","2000W","250W"],a:2,e:"Copper loss ∝ I², at full load = 4×500 = 2000W."},
+      {q:"An auto-transformer has:",o:["Two separate windings","Single winding with tapping","No winding","Three windings"],a:1,e:"Auto-transformer uses a single winding with a common portion."},
+      {q:"Current transformer (CT) is used to:",o:["Step up voltage","Step down current for measurement","Step up current","Measure resistance"],a:1,e:"CT steps down high current to measurable levels (typically 5A secondary)."},
+      {q:"Potential transformer (PT) is used to:",o:["Step down voltage for measurement","Step up voltage","Measure current","Measure power"],a:0,e:"PT steps down high voltage to measurable levels (typically 110V secondary)."},
+      {q:"A DC motor converts:",o:["Electrical to mechanical","Mechanical to electrical","AC to DC","DC to AC"],a:0,e:"DC motor converts electrical energy to mechanical energy."},
+      {q:"A DC generator converts:",o:["Electrical to mechanical","Mechanical to electrical","AC to DC","DC to AC"],a:1,e:"DC generator converts mechanical energy to electrical energy."},
+      {q:"The back EMF in a DC motor is given by:",o:["E = V - IaRa","E = V + IaRa","E = IaRa","E = V"],a:0,e:"Back EMF Eb = V - IaRa."},
+      {q:"Back EMF in a DC motor acts as a:",o:["Capacitor","Inductor","Natural governor","Amplifier"],a:2,e:"Back EMF automatically regulates motor speed (natural governor)."},
+      {q:"Speed of a DC motor is proportional to:",o:["V - IaRa","Φ","(V - IaRa)/Φ","Ia"],a:2,e:"N ∝ (V - IaRa)/Φ = Eb/Φ."},
+      {q:"A DC series motor has:",o:["Armature and field in parallel","Armature and field in series","Separate field supply","No field winding"],a:1,e:"In series motor, field winding is in series with armature."},
+      {q:"A DC shunt motor has:",o:["Armature and field in series","Armature and field in parallel","No field winding","Permanent magnet"],a:1,e:"In shunt motor, field winding is in parallel with armature."},
+      {q:"Which DC motor is best for traction?",o:["Shunt motor","Series motor","Compound motor","Separately excited"],a:1,e:"Series motor has very high starting torque, ideal for traction."},
+      {q:"Which DC motor maintains nearly constant speed?",o:["Series motor","Shunt motor","Compound motor","Universal motor"],a:1,e:"Shunt motor maintains nearly constant speed under varying loads."},
+      {q:"A 3-phase induction motor works on the principle of:",o:["Mutual induction","Rotating magnetic field","Self-induction","Electrostatic induction"],a:1,e:"3-phase induction motor works on rotating magnetic field and induced EMF."},
+      {q:"Synchronous speed Ns of a 3-phase motor is:",o:["120f/P","120P/f","60f/P","f/P"],a:0,e:"Ns = 120f/P rpm, where f = frequency, P = number of poles."},
+      {q:"Synchronous speed for 4-pole, 50Hz motor is:",o:["1500 rpm","3000 rpm","1000 rpm","750 rpm"],a:0,e:"Ns = 120×50/4 = 1500 rpm."},
+      {q:"Slip of an induction motor is:",o:["(Ns-N)/Ns × 100%","(N-Ns)/N × 100%","Ns/N × 100%","N/Ns × 100%"],a:0,e:"Slip s = (Ns - N)/Ns × 100%."},
+      {q:"If Ns = 1500 rpm and N = 1440 rpm, the slip is:",o:["4%","6%","3%","60%"],a:0,e:"s = (1500-1440)/1500 × 100 = 4%."},
+      {q:"At standstill, slip of induction motor is:",o:["0%","100%","50%","Infinite"],a:1,e:"At standstill N=0, s = (Ns-0)/Ns = 1 = 100%."},
+      {q:"At synchronous speed, slip is:",o:["0%","100%","50%","Depends on load"],a:0,e:"At N=Ns, s = (Ns-Ns)/Ns = 0%."},
+      {q:"Single-phase induction motor is not:",o:["Self-starting","Efficient","Reversible","Reliable"],a:0,e:"Single-phase induction motor is NOT self-starting (needs auxiliary winding)."},
+      {q:"A capacitor start motor uses a capacitor to:",o:["Improve power factor","Create phase shift for starting","Reduce speed","Reduce noise"],a:1,e:"Capacitor creates phase difference between main and auxiliary winding for starting torque."},
+      {q:"Synchronous motor runs at:",o:["Below synchronous speed","Above synchronous speed","Exactly synchronous speed","Variable speed"],a:2,e:"Synchronous motor runs at exactly Ns regardless of load."},
+      {q:"A synchronous motor is also called:",o:["Induction motor","Universal motor","Doubly excited motor","Reluctance motor"],a:2,e:"Synchronous motor is doubly excited: AC to stator, DC to rotor."},
+      {q:"A synchronous motor can be used as:",o:["Motor only","Generator only","Power factor corrector","Transformer only"],a:2,e:"Over-excited synchronous motor acts as a capacitor (power factor corrector)."},
+      {q:"A stepper motor rotates in:",o:["Continuous motion","Discrete steps","Random motion","Oscillatory motion"],a:1,e:"Stepper motor rotates in precise angular steps (1.8°, 7.5°, etc.)."},
+      {q:"Universal motor can operate on:",o:["AC only","DC only","Both AC and DC","Neither AC nor DC"],a:2,e:"Universal motor works on both AC and DC supply."},
+      {q:"Transformer efficiency is typically:",o:["50-60%","70-80%","95-99%","30-40%"],a:2,e:"Transformers are very efficient, typically 95-99%."},
+      {q:"Transformer rating is expressed in:",o:["kW","kVA","kVAR","HP"],a:1,e:"Transformer rating is in kVA (apparent power), as power factor depends on load."},
+      {q:"A 10 kVA transformer with iron loss 100W and copper loss 100W at full load has efficiency at full load 0.8 pf:",o:["97.6%","95%","80%","99%"],a:0,e:"Output = 10000×0.8 = 8000W, Loss = 200W, η = 8000/8200 = 97.6%."},
+      {q:"In a transformer, V1/V2 =",o:["I1/I2","N1/N2","I2/I1","Both b and c"],a:3,e:"V1/V2 = N1/N2 = I2/I1 (transformer ratios)."},
+      {q:"The no-load current of a transformer is mainly:",o:["Active current","Magnetizing current","Loss current","Full load current"],a:1,e:"No-load current is mainly magnetizing current (2-5% of full load current)."},
+      {q:"OC test on transformer is performed to find:",o:["Copper loss","Iron loss","Efficiency","Regulation"],a:1,e:"OC (Open Circuit) test determines iron/core loss."},
+      {q:"SC test on transformer is performed to find:",o:["Iron loss","Copper loss","Efficiency","Magnetizing current"],a:1,e:"SC (Short Circuit) test determines copper loss."},
+      {q:"The voltage regulation of a transformer should be:",o:["High","Low","Zero","Infinite"],a:1,e:"Low regulation means less voltage change from no-load to full-load (desirable)."},
+      {q:"If transformer secondary is open, primary draws:",o:["Full load current","No current","Small magnetizing current","Short circuit current"],a:2,e:"With open secondary, primary draws only small magnetizing current."},
+      {q:"Commutator in DC machine converts:",o:["AC to DC in generator","DC to AC in motor","Both a and b","Neither"],a:2,e:"Commutator: converts AC→DC in generator, DC→AC in motor."},
+      {q:"The function of brushes in DC machine is:",o:["Convert AC to DC","Collect or supply current","Produce magnetic field","Control speed"],a:1,e:"Brushes make contact with commutator to collect/supply current."},
+      {q:"An over-excited synchronous motor is called:",o:["Synchronous condenser","Induction generator","Universal motor","Stepper motor"],a:0,e:"Over-excited synchronous motor supplies reactive power = synchronous condenser."},
+      {q:"The number of slip rings in a 3-phase squirrel cage induction motor is:",o:["3","2","1","0"],a:3,e:"Squirrel cage rotor has no slip rings (short-circuited rotor bars)."},
+      {q:"The number of slip rings in a 3-phase slip ring induction motor is:",o:["0","1","2","3"],a:3,e:"Slip ring motor has 3 slip rings to connect external resistance to rotor."}
+    ]
+  },
+  {
+    title: "Chapter 4: Electrical Safety",
+    desc: "Electric shock, Earthing, Fuses, MCB, ELCB/RCCB, Safety rules, First aid, Fire extinguishers, Insulation classes, IP protection, Voltage levels, Accident prevention",
+    questions: [
+      {q:"The minimum current that can cause death in humans is approximately:",o:["1 mA","10 mA","100 mA","1 A"],a:2,e:"Currents above 100 mA (0.1A) through the body can be fatal."},
+      {q:"The severity of electric shock depends on:",o:["Current only","Voltage only","Current path and duration","Resistance only"],a:2,e:"Shock severity depends on current magnitude, path through body, and duration."},
+      {q:"The resistance of human body is approximately:",o:["100Ω","1000Ω (1kΩ)","100kΩ","1MΩ"],a:1,e:"Human body resistance is approximately 1000Ω (varies with conditions)."},
+      {q:"Earthing is provided to:",o:["Reduce voltage","Protect from electric shock","Increase current","Improve power factor"],a:1,e:"Earthing provides a low resistance path for fault current, protecting from shock."},
+      {q:"Plate earthing uses a:",o:["Copper/GI plate buried in ground","Iron pipe driven into ground","Metal strip","Rod only"],a:0,e:"Plate earthing: copper or GI plate (60×60cm) buried in ground with charcoal/salt."},
+      {q:"Pipe earthing uses a:",o:["Flat plate","GI pipe driven into ground","Metal strip","Wire mesh"],a:1,e:"Pipe earthing: GI pipe (38mm dia, 2m long) driven into ground."},
+      {q:"The ideal value of earth resistance should be:",o:["Less than 1Ω","Less than 5Ω","Less than 100Ω","More than 10Ω"],a:1,e:"Earth resistance should be less than 5Ω for safety."},
+      {q:"A fuse works on the principle of:",o:["Magnetic effect","Heating effect of current","Chemical effect","Electrostatic effect"],a:1,e:"Fuse melts due to heating effect when current exceeds rated value."},
+      {q:"The material used for fuse wire is:",o:["Copper","Aluminium","Tin-lead alloy","Silver"],a:2,e:"Tin-lead alloy has low melting point, suitable for fuse wire."},
+      {q:"HRC fuse stands for:",o:["High Resistance Cartridge","High Rupturing Capacity","Heat Resistant Cartridge","Heavy Rated Circuit"],a:1,e:"HRC = High Rupturing Capacity fuse, can handle high fault currents."},
+      {q:"Advantage of HRC fuse over rewirable fuse:",o:["Cheaper","No aging effect, high breaking capacity","Reusable","Slower operation"],a:1,e:"HRC fuse has no aging effect, high breaking capacity, consistent characteristics."},
+      {q:"MCB stands for:",o:["Main Circuit Breaker","Miniature Circuit Breaker","Maximum Current Breaker","Motor Circuit Breaker"],a:1,e:"MCB = Miniature Circuit Breaker, protects against overload and short circuit."},
+      {q:"MCB trips when:",o:["Voltage is high","Current exceeds rated value","Power factor is low","Frequency changes"],a:1,e:"MCB trips when current exceeds its rated value (thermal or magnetic trip)."},
+      {q:"ELCB stands for:",o:["Earth Leakage Circuit Breaker","Extra Low Current Breaker","Electronic Load Circuit Breaker","Emergency Light Circuit Breaker"],a:0,e:"ELCB = Earth Leakage Circuit Breaker, detects earth leakage current."},
+      {q:"RCCB stands for:",o:["Residual Current Circuit Breaker","Rated Current Circuit Breaker","Rapid Current Circuit Breaker","Regular Current Circuit Breaker"],a:0,e:"RCCB = Residual Current Circuit Breaker, protects against earth leakage."},
+      {q:"RCCB operates when it detects:",o:["Overvoltage","Earth leakage current","Over-frequency","Under-voltage"],a:1,e:"RCCB detects difference between phase and neutral current (leakage)."},
+      {q:"RCCB typical sensitivity for personnel protection is:",o:["30 mA","300 mA","3 A","30 A"],a:0,e:"30 mA RCCB provides protection against electric shock for personnel."},
+      {q:"The type of fire extinguisher used for electrical fires is:",o:["Water type","Foam type","CO2 type","Acid type"],a:2,e:"CO2 extinguisher is safe for electrical fires (non-conductive, no residue)."},
+      {q:"Water should NOT be used on electrical fires because:",o:["It is expensive","It conducts electricity","It evaporates quickly","It causes smoke"],a:1,e:"Water is conductive and can electrocute the person fighting the fire."},
+      {q:"First aid for electric shock victim:",o:["Pour water","Give food","Disconnect supply, give CPR if needed","Leave the person"],a:2,e:"First: disconnect power source, then check breathing, give CPR if needed."},
+      {q:"Insulation class F can withstand temperature up to:",o:["105°C","120°C","155°C","180°C"],a:2,e:"Class F insulation: 155°C maximum temperature."},
+      {q:"Insulation class B can withstand temperature up to:",o:["90°C","130°C","120°C","155°C"],a:1,e:"Class B insulation: 130°C maximum temperature."},
+      {q:"IP protection rating IP54 means:",o:["No protection","Dust protected, splash protected","Dust tight, waterproof","Solid objects >1mm, no water protection"],a:1,e:"IP54: 5=dust protected, 4=splash water protected."},
+      {q:"In IP rating, the first digit indicates protection against:",o:["Water","Solid objects/dust","Mechanical impact","Chemical exposure"],a:1,e:"First digit = protection against solid objects and dust."},
+      {q:"In IP rating, the second digit indicates protection against:",o:["Solid objects","Dust","Water/liquids","Fire"],a:2,e:"Second digit = protection against water ingress."},
+      {q:"The safe voltage for portable tools in wet conditions is:",o:["230V","110V","25V","440V"],a:2,e:"Extra low voltage (25V or below) is safest for wet/damp conditions."},
+      {q:"Double insulation is marked with:",o:["IP mark","BSI mark","Square within a square","CE mark"],a:2,e:"Double insulation symbol: a square within a square."},
+      {q:"The purpose of earth continuity conductor is:",o:["Carry load current","Connect equipment body to earth","Carry neutral current","Reduce voltage"],a:1,e:"Earth continuity conductor connects metallic body of equipment to earth."},
+      {q:"Cartridge fuse has fuse element enclosed in:",o:["Open air","Glass/ceramic tube","Plastic tube","Metal tube"],a:1,e:"Cartridge fuse: element enclosed in glass or ceramic tube with filler."},
+      {q:"The advantage of MCB over fuse:",o:["Cheaper","Reusable after tripping","Slower operation","No protection"],a:1,e:"MCB can be reset after tripping, no need to replace like a fuse."},
+      {q:"Electrical accidents can be prevented by:",o:["Using bare wires","Proper earthing and insulation","Removing MCB","Using higher rating fuses"],a:1,e:"Proper earthing, insulation, and correct ratings prevent accidents."},
+      {q:"The color of earth wire as per IS standard is:",o:["Red","Yellow","Blue","Green"],a:3,e:"Earth wire color: Green (or Green-Yellow striped)."},
+      {q:"The color of phase wire in single phase as per new standard is:",o:["Red","Brown","Blue","Green"],a:1,e:"New standard: Phase = Brown, Neutral = Blue, Earth = Green-Yellow."},
+      {q:"The color of neutral wire as per new standard is:",o:["Red","Brown","Blue","Green"],a:2,e:"New standard: Neutral wire = Blue."},
+      {q:"Strip earthing uses a:",o:["GI plate","GI pipe","Galvanized iron strip","Cable"],a:2,e:"Strip earthing uses a GI strip (25mm × 4mm) buried in ground."},
+      {q:"The maximum earth leakage current permitted is:",o:["5 mA","30 mA","100 mA","500 mA"],a:0,e:"Permissible leakage current should not exceed 5 mA for safety."},
+      {q:"Fuses are always placed in the _____ wire.",o:["Neutral","Earth","Phase","Ground"],a:2,e:"Fuse is placed in phase/live wire so that when it blows, load is disconnected from supply."},
+      {q:"Overload occurs when:",o:["Short circuit happens","Current exceeds rated value","Voltage drops","Frequency changes"],a:1,e:"Overload: current drawn exceeds rated value for extended period."},
+      {q:"Short circuit current is limited by:",o:["Source impedance","Load resistance","Fuse rating only","MCB rating only"],a:0,e:"Short circuit current is limited by source/transformer impedance."},
+      {q:"The purpose of a switch is to:",o:["Protect from overload","Make or break circuit","Reduce voltage","Measure current"],a:1,e:"Switch makes or breaks the circuit (connects/disconnects power)."},
+      {q:"Switches should be installed in the _____ wire.",o:["Neutral","Earth","Phase","Ground"],a:2,e:"Switch in phase wire ensures appliance is disconnected from live supply when off."},
+      {q:"The legal voltage limit for low voltage as per IE rules is:",o:["Below 50V","Below 250V","Below 650V","Below 11000V"],a:1,e:"Low voltage: below 250V (as per Indian Electricity Rules)."},
+      {q:"Shock occurs when current passes through the:",o:["Insulator","Human body","Earth wire","Neutral wire"],a:1,e:"Electric shock occurs when current passes through the human body."},
+      {q:"Macro shock is caused by current flowing:",o:["Inside the heart","Through skin surface","Through the body externally","Through brain"],a:2,e:"Macro shock: current flows through body externally (skin contact)."},
+      {q:"The most dangerous path of electric shock is:",o:["Hand to foot","Hand to hand","Left hand to both feet","Right hand to foot"],a:2,e:"Left hand to both feet path passes through the heart - most dangerous."},
+      {q:"Class A insulation maximum temperature is:",o:["90°C","105°C","120°C","130°C"],a:1,e:"Class A insulation: 105°C maximum permissible temperature."},
+      {q:"Class H insulation maximum temperature is:",o:["155°C","180°C","200°C","220°C"],a:1,e:"Class H insulation: 180°C maximum permissible temperature."},
+      {q:"A safety sign that is circular with a blue background indicates:",o:["Warning","Prohibition","Mandatory action","Safe condition"],a:2,e:"Blue circular signs indicate mandatory actions (e.g., 'Wear safety gloves')."},
+      {q:"A safety sign that is triangular with yellow background indicates:",o:["Warning","Prohibition","Mandatory","Safe condition"],a:0,e:"Yellow triangular signs indicate WARNING (e.g., 'Danger: High Voltage')."},
+      {q:"The recommended resistance of earth continuity path should not exceed:",o:["0.1Ω","1Ω","5Ω","10Ω"],a:1,e:"Earth continuity resistance should not exceed 1Ω for effective protection."}
+    ]
+  },
+  {
+    title: "Chapter 5: Diodes & Rectifiers",
+    desc: "PN Junction, Forward/Reverse bias, V-I characteristics, Rectifiers (Half-wave, Full-wave, Bridge), Filters, Zener diode, LED, Photodiode, Voltage regulation, Ripple factor, Efficiency",
+    questions: [
+      {q:"A PN junction diode allows current in:",o:["Both directions","Forward bias only","Reverse bias only","Neither direction"],a:1,e:"Diode conducts only in forward bias (anode positive, cathode negative)."},
+      {q:"In forward bias of a PN junction:",o:["P-side connected to negative, N-side to positive","P-side connected to positive, N-side to negative","Both sides connected to positive","No connection needed"],a:1,e:"Forward bias: P to positive, N to negative → depletion layer narrows."},
+      {q:"In reverse bias of a PN junction:",o:["Depletion layer widens","Depletion layer narrows","No depletion layer","Current flows freely"],a:0,e:"Reverse bias widens the depletion layer, blocking current flow."},
+      {q:"The knee voltage (cut-in voltage) of a silicon diode is:",o:["0.3V","0.7V","1.1V","0.2V"],a:1,e:"Silicon diode: Vk ≈ 0.7V (germanium: ≈0.3V)."},
+      {q:"The knee voltage of a germanium diode is:",o:["0.7V","0.3V","1.1V","1.5V"],a:1,e:"Germanium diode: Vk ≈ 0.3V."},
+      {q:"Reverse saturation current in a diode is due to:",o:["Majority carriers","Minority carriers","Both carriers","No carriers"],a:1,e:"Reverse saturation current is due to minority carriers (very small, temperature dependent)."},
+      {q:"A half-wave rectifier uses:",o:["1 diode","2 diodes","4 diodes","3 diodes"],a:0,e:"Half-wave rectifier uses 1 diode; conducts only during positive half cycle."},
+      {q:"A full-wave center-tapped rectifier uses:",o:["1 diode","2 diodes","4 diodes","6 diodes"],a:1,e:"Center-tapped FWR uses 2 diodes with center-tapped transformer."},
+      {q:"A bridge rectifier uses:",o:["1 diode","2 diodes","4 diodes","6 diodes"],a:2,e:"Bridge rectifier uses 4 diodes in bridge configuration."},
+      {q:"Ripple factor of half-wave rectifier is:",o:["0.48","1.21","0.812","1.11"],a:1,e:"HWR ripple factor = 1.21 (high ripple, poor DC quality)."},
+      {q:"Ripple factor of full-wave rectifier is:",o:["1.21","0.48","0.812","1.11"],a:1,e:"FWR ripple factor = 0.48 (lower ripple, better DC quality)."},
+      {q:"Efficiency of half-wave rectifier is:",o:["81.2%","40.6%","100%","20%"],a:1,e:"HWR efficiency = 40.6% (uses only half cycle)."},
+      {q:"Efficiency of full-wave rectifier is:",o:["40.6%","81.2%","100%","60%"],a:1,e:"FWR efficiency = 81.2% (uses both half cycles)."},
+      {q:"The output frequency of a half-wave rectifier with 50Hz input is:",o:["50 Hz","100 Hz","25 Hz","150 Hz"],a:0,e:"HWR: output frequency = input frequency = 50Hz (one pulse per cycle)."},
+      {q:"The output frequency of a full-wave rectifier with 50Hz input is:",o:["50 Hz","100 Hz","25 Hz","150 Hz"],a:1,e:"FWR: output frequency = 2 × input frequency = 100Hz."},
+      {q:"PIV of half-wave rectifier with capacitor filter is:",o:["Vm","2Vm","Vm/2","3Vm"],a:1,e:"With C filter, HWR PIV = Vm + Vm = 2Vm."},
+      {q:"PIV of full-wave center-tapped rectifier is:",o:["Vm","2Vm","Vm/2","4Vm"],a:1,e:"FWR (CT): PIV = 2Vm across non-conducting diode."},
+      {q:"PIV of bridge rectifier is:",o:["Vm","2Vm","Vm/2","4Vm"],a:0,e:"Bridge rectifier: PIV = Vm (advantage over CT)."},
+      {q:"A capacitor filter is connected in:",o:["Series with load","Parallel with load","Series with diode","Parallel with diode"],a:1,e:"Capacitor filter is connected in parallel with load (across output)."},
+      {q:"An inductor filter is connected in:",o:["Parallel with load","Series with load","Across diode","Across transformer"],a:1,e:"Inductor filter is connected in series with load (blocks AC, passes DC)."},
+      {q:"π-filter (pi filter) consists of:",o:["C only","L only","C-L-C","L-C-L"],a:2,e:"π-filter: capacitor - inductor - capacitor (C-L-C), excellent filtering."},
+      {q:"A Zener diode is operated in:",o:["Forward bias","Reverse breakdown region","Both regions","Neither region"],a:1,e:"Zener diode operates in reverse breakdown for voltage regulation."},
+      {q:"Zener diode is used as:",o:["Rectifier","Voltage regulator","Amplifier","Switch"],a:1,e:"Zener diode provides constant voltage across load (voltage regulator)."},
+      {q:"LED stands for:",o:["Light Emitting Diode","Low Energy Device","Light Energy Diode","Linear Emitting Device"],a:0,e:"LED = Light Emitting Diode, emits light when forward biased."},
+      {q:"LED is made from:",o:["Silicon","Germanium","GaAsP/GaP","Copper"],a:2,e:"LED uses GaAsP, GaP (gallium compounds) - direct bandgap materials."},
+      {q:"Photodiode operates in:",o:["Forward bias","Reverse bias","Both biases","Zero bias"],a:1,e:"Photodiode operates in reverse bias; light increases reverse current."},
+      {q:"When light falls on a photodiode, the reverse current:",o:["Decreases","Increases","Remains same","Becomes zero"],a:1,e:"Light generates electron-hole pairs, increasing reverse current (photo-current)."},
+      {q:"The ripple factor of a bridge rectifier is:",o:["1.21","0.48","0.812","1.11"],a:1,e:"Bridge rectifier is a full-wave rectifier: ripple factor = 0.48."},
+      {q:"The DC value of half-wave rectified output is:",o:["Vm/π","2Vm/π","Vm/2","Vm"],a:0,e:"Vdc (HWR) = Vm/π = 0.318Vm."},
+      {q:"The DC value of full-wave rectified output is:",o:["Vm/π","2Vm/π","Vm/2","Vm"],a:1,e:"Vdc (FWR) = 2Vm/π = 0.636Vm."},
+      {q:"If peak voltage Vm = 311V, the DC output of HWR is:",o:["99V","198V","155V","311V"],a:0,e:"Vdc = 311/π ≈ 99V."},
+      {q:"If peak voltage Vm = 311V, the DC output of FWR is:",o:["99V","198V","155V","311V"],a:1,e:"Vdc = 2×311/π ≈ 198V."},
+      {q:"TUF (Transformer Utilization Factor) of HWR is:",o:["0.287","0.693","0.812","1.0"],a:0,e:"HWR TUF = 0.287 (poor transformer utilization)."},
+      {q:"TUF of FWR is:",o:["0.287","0.693","0.812","1.0"],a:1,e:"FWR TUF = 0.693 (better transformer utilization)."},
+      {q:"A varactor diode is used as:",o:["Voltage regulator","Variable capacitor","Light detector","Switch"],a:1,e:"Varactor diode: capacitance varies with reverse voltage (tuning circuits)."},
+      {q:"Schottky diode is known for:",o:["High breakdown voltage","Fast switching speed","High power handling","Light emission"],a:1,e:"Schottky diode has very fast switching (no minority carrier storage)."},
+      {q:"Tunnel diode exhibits:",o:["Positive resistance","Negative resistance","Zero resistance","Infinite resistance"],a:1,e:"Tunnel diode has negative resistance region (used in oscillators)."},
+      {q:"The maximum reverse voltage a diode can withstand is called:",o:["Cut-in voltage","Breakdown voltage","Knee voltage","Forward voltage"],a:1,e:"Breakdown voltage: max reverse voltage before diode conducts heavily."},
+      {q:"In a bridge rectifier, during positive half cycle, which diodes conduct?",o:["D1 and D3","D2 and D4","D1 and D2","D3 and D4"],a:0,e:"In +ve half: D1 and D3 conduct (current path through load)."},
+      {q:"Advantage of bridge rectifier over center-tapped FWR:",o:["Needs transformer","No center tap needed","Uses fewer diodes","Lower PIV"],a:1,e:"Bridge rectifier doesn't need a center-tapped transformer."},
+      {q:"A Zener diode with Vz = 5.1V is used for:",o:["5.1V regulation","9V regulation","12V regulation","3.3V regulation"],a:0,e:"Zener diode regulates voltage at its breakdown voltage Vz."},
+      {q:"In a Zener regulator, the series resistance Rs is used to:",o:["Increase voltage","Limit current","Store energy","Filter ripple"],a:1,e:"Series resistance limits current through Zener and load."},
+      {q:"The dynamic resistance of a Zener diode should be:",o:["High","Low","Zero","Infinite"],a:1,e:"Low dynamic resistance means better voltage regulation (less voltage change)."},
+      {q:"LED forward voltage is typically:",o:["0.2V","0.7V","1.5-3.3V","10V"],a:2,e:"LED forward voltage: 1.5-3.3V depending on color/material."},
+      {q:"Seven-segment display uses:",o:["7 LEDs","8 LEDs including decimal","14 LEDs","1 LED"],a:1,e:"7 segments + 1 decimal point = 8 LEDs total."},
+      {q:"Optocoupler combines:",o:["LED and photodiode","Two LEDs","Two photodiodes","LED and Zener"],a:0,e:"Optocoupler: LED + photodetector for electrical isolation."},
+      {q:"The advantage of LC filter over C filter:",o:["Cheaper","Better filtering, less peak current","Smaller size","No inductor needed"],a:1,e:"LC filter has better filtering and doesn't cause high peak diode current."},
+      {q:"Ripple factor with C filter is given by:",o:["1/(4√3 fCRL)","1/(2πfC)","fc/RL","1/fC"],a:0,e:"Ripple factor (C filter) ≈ 1/(4√3 × f × C × RL)."},
+      {q:"A diode can be used as:",o:["Amplifier","Rectifier and switch","Oscillator","Transformer"],a:1,e:"Diode's main applications: rectification (AC→DC) and switching."},
+      {q:"The barrier potential of a PN junction is due to:",o:["Current flow","Depletion layer charges","External voltage","Temperature"],a:1,e:"Immobile ions in depletion layer create barrier potential (0.7V for Si)."},
+      {q:"Clipping circuit uses diode to:",o:["Amplify signal","Remove portion of waveform","Generate signal","Store charge"],a:1,e:"Clipping circuit removes/clips a portion of the input waveform."}
+    ]
+  },
+  {
+    title: "Chapter 6: Transistors & Sensors",
+    desc: "BJT (NPN, PNP), CE/CB/CC configurations, Current gain (α, β), FET/JFET/MOSFET, Transistor as switch/amplifier, Transducers, LVDT, Thermocouple, Strain gauge, LDR, Thermistor, Piezoelectric, Op-Amp",
+    questions: [
+      {q:"BJT stands for:",o:["Bipolar Junction Transistor","Binary Junction Transistor","Basic Junction Transistor","Balanced Junction Transistor"],a:0,e:"BJT = Bipolar Junction Transistor (uses both holes and electrons)."},
+      {q:"BJT has _____ terminals.",o:["2","3","4","5"],a:1,e:"BJT has 3 terminals: Emitter, Base, Collector."},
+      {q:"In an NPN transistor, the majority carriers in the emitter are:",o:["Holes","Electrons","Ions","Protons"],a:1,e:"NPN: Emitter is N-type, majority carriers are electrons."},
+      {q:"In a PNP transistor, the majority carriers in the emitter are:",o:["Electrons","Holes","Ions","Neutrons"],a:1,e:"PNP: Emitter is P-type, majority carriers are holes."},
+      {q:"The most heavily doped region in a BJT is:",o:["Base","Collector","Emitter","Substrate"],a:2,e:"Emitter is most heavily doped to inject maximum carriers."},
+      {q:"The thinnest and lightly doped region in a BJT is:",o:["Emitter","Base","Collector","Substrate"],a:1,e:"Base is thin and lightly doped so most carriers reach the collector."},
+      {q:"Current gain α (alpha) is defined as:",o:["IC/IE","IB/IC","IC/IB","IE/IC"],a:0,e:"α = IC/IE (common base current gain, typically 0.95-0.99)."},
+      {q:"Current gain β (beta) is defined as:",o:["IC/IE","IB/IC","IC/IB","IE/IB"],a:2,e:"β = IC/IB (common emitter current gain, typically 50-300)."},
+      {q:"The relation between α and β is:",o:["β = α/(1-α)","α = β/(1+β)","β = α(1+α)","Both a and b"],a:3,e:"β = α/(1-α) and α = β/(1+β) are equivalent relations."},
+      {q:"If α = 0.98, then β is:",o:["49","98","0.98","196"],a:0,e:"β = 0.98/(1-0.98) = 0.98/0.02 = 49."},
+      {q:"If β = 99, then α is:",o:["0.99","99","0.01","0.495"],a:0,e:"α = 99/(1+99) = 99/100 = 0.99."},
+      {q:"CE configuration has:",o:["Current gain < 1","High current gain","No current gain","Unity current gain"],a:1,e:"CE config: current gain β = IC/IB (high, typically 50-300)."},
+      {q:"CB configuration has current gain:",o:["Greater than 1","Less than 1 (α)","Unity","Zero"],a:1,e:"CB current gain α < 1 (typically 0.95-0.99)."},
+      {q:"CC configuration is also called:",o:["Common base","Emitter follower","Collector follower","Grounded emitter"],a:1,e:"CC: output from emitter follows input → emitter follower."},
+      {q:"CC configuration has:",o:["Low input impedance","High input impedance","Zero input impedance","Medium input impedance"],a:1,e:"CC has highest input impedance among BJT configurations."},
+      {q:"The power gain is maximum in _____ configuration.",o:["CB","CE","CC","None"],a:1,e:"CE has highest power gain (moderate voltage gain × high current gain)."},
+      {q:"Transistor as a switch operates in:",o:["Active region","Saturation (ON) and Cut-off (OFF)","Breakdown region","Linear region"],a:1,e:"Switch: Saturation = ON, Cut-off = OFF."},
+      {q:"When transistor is in saturation, VCE is:",o:["VCC","Very small (≈0.2V)","Zero","Half of VCC"],a:1,e:"In saturation: VCE(sat) ≈ 0.2V (very small, transistor fully ON)."},
+      {q:"When transistor is in cut-off, VCE is:",o:["Zero","Very small","≈ VCC","Half of VCC"],a:2,e:"In cut-off: no current flows, VCE ≈ VCC (transistor fully OFF)."},
+      {q:"Transistor as an amplifier operates in:",o:["Saturation region","Cut-off region","Active region","Breakdown region"],a:2,e:"Amplifier operates in active region for linear amplification."},
+      {q:"FET is a _____ controlled device.",o:["Current","Voltage","Power","Charge"],a:1,e:"FET: voltage-controlled device (VGS controls ID)."},
+      {q:"BJT is a _____ controlled device.",o:["Voltage","Current","Power","Charge"],a:1,e:"BJT: current-controlled device (IB controls IC)."},
+      {q:"FET has _____ input impedance compared to BJT.",o:["Lower","Same","Higher","Zero"],a:2,e:"FET has very high input impedance (MΩ range) vs BJT (kΩ range)."},
+      {q:"JFET operates in:",o:["Depletion mode only","Enhancement mode only","Both modes","Neither mode"],a:0,e:"JFET operates in depletion mode only (normally ON)."},
+      {q:"MOSFET can operate in:",o:["Depletion mode only","Enhancement mode only","Both depletion and enhancement","Neither mode"],a:2,e:"MOSFET comes in both depletion and enhancement types."},
+      {q:"A transducer converts:",o:["Electrical to electrical","One form of energy to another","Mechanical to mechanical only","Light to light"],a:1,e:"Transducer converts one form of energy to another (usually physical → electrical)."},
+      {q:"Active transducer does NOT require:",o:["External power supply","Input signal","Output device","Calibration"],a:0,e:"Active transducer generates output from input without external power (e.g., thermocouple)."},
+      {q:"Passive transducer requires:",o:["No power","External power supply","No input","No output"],a:1,e:"Passive transducer needs external power (e.g., strain gauge, LDR)."},
+      {q:"Thermocouple is an example of _____ transducer.",o:["Active","Passive","Digital","Mechanical"],a:0,e:"Thermocouple generates voltage from temperature difference (active, no external power)."},
+      {q:"LVDT stands for:",o:["Linear Variable Differential Transformer","Light Voltage Digital Transducer","Low Voltage Differential Transformer","Linear Voltage Digital Transducer"],a:0,e:"LVDT = Linear Variable Differential Transformer (displacement measurement)."},
+      {q:"LVDT measures:",o:["Temperature","Displacement","Pressure","Light"],a:1,e:"LVDT measures linear displacement (position)."},
+      {q:"Strain gauge works on the principle of:",o:["Capacitive change","Change in resistance due to strain","Inductive change","Photoelectric effect"],a:1,e:"Strain gauge: resistance changes when it's stretched or compressed."},
+      {q:"LDR stands for:",o:["Light Dependent Resistor","Low Distance Range","Linear Digital Reader","Light Detection Resistor"],a:0,e:"LDR = Light Dependent Resistor (resistance decreases with light)."},
+      {q:"When light increases, LDR resistance:",o:["Increases","Decreases","Remains same","Becomes zero"],a:1,e:"LDR: more light → more electron-hole pairs → lower resistance."},
+      {q:"Thermistor is used to measure:",o:["Light","Pressure","Temperature","Displacement"],a:2,e:"Thermistor: resistance changes with temperature."},
+      {q:"NTC thermistor: when temperature increases, resistance:",o:["Increases","Decreases","Remains same","Becomes infinite"],a:1,e:"NTC (Negative Temperature Coefficient): resistance decreases with temperature."},
+      {q:"PTC thermistor: when temperature increases, resistance:",o:["Decreases","Increases","Remains same","Becomes zero"],a:1,e:"PTC (Positive Temperature Coefficient): resistance increases with temperature."},
+      {q:"Piezoelectric transducer works on:",o:["Resistive principle","Piezoelectric effect","Inductive principle","Capacitive principle"],a:1,e:"Piezoelectric: mechanical stress generates electric charge (and vice versa)."},
+      {q:"Piezoelectric material example is:",o:["Copper","Quartz","Iron","Aluminum"],a:1,e:"Quartz is a natural piezoelectric material."},
+      {q:"The difference between sensor and transducer:",o:["No difference","Sensor detects, transducer converts","Transducer detects, sensor converts","Both detect and convert"],a:1,e:"Sensor detects physical quantity; transducer converts it to another form (often electrical)."},
+      {q:"Op-Amp stands for:",o:["Operational Amplifier","Optical Amplifier","Output Amplifier","Ordinary Amplifier"],a:0,e:"Op-Amp = Operational Amplifier, high-gain DC amplifier."},
+      {q:"Ideal Op-Amp has:",o:["Low gain, low input impedance","Infinite gain, infinite input impedance","Zero gain","Finite gain only"],a:1,e:"Ideal Op-Amp: infinite gain, infinite input impedance, zero output impedance."},
+      {q:"Inverting amplifier output is:",o:["In phase with input","180° out of phase with input","90° out of phase","Same as input"],a:1,e:"Inverting amplifier: output is 180° out of phase (inverted)."},
+      {q:"Gain of inverting amplifier is:",o:["-Rf/Ri","Rf/Ri","-(1+Rf/Ri)","1+Rf/Ri"],a:0,e:"Inverting amp: Av = -Rf/Ri (negative sign = inversion)."},
+      {q:"Gain of non-inverting amplifier is:",o:["-Rf/Ri","Rf/Ri","1+Rf/Ri","-(1+Rf/Ri)"],a:2,e:"Non-inverting: Av = 1 + Rf/Ri."},
+      {q:"Voltage follower has gain:",o:["0","1","∞","-1"],a:1,e:"Voltage follower: Av = 1 (unity gain, used for impedance matching)."},
+      {q:"CMRR stands for:",o:["Common Mode Rejection Ratio","Current Mode Rejection Rate","Common Mode Resistance Ratio","Central Mode Rejection Ratio"],a:0,e:"CMRR = Ad/Ac (differential gain / common-mode gain). Higher = better."},
+      {q:"Slew rate of Op-Amp is measured in:",o:["V/μs","A/s","W/s","Hz/s"],a:0,e:"Slew rate: maximum rate of output voltage change (V/μs)."},
+      {q:"Enhancement MOSFET is normally:",o:["ON","OFF","Partially ON","Unpredictable"],a:1,e:"Enhancement MOSFET: normally OFF, needs VGS > Vth to turn ON."},
+      {q:"Depletion MOSFET is normally:",o:["ON","OFF","Partially ON","Unpredictable"],a:0,e:"Depletion MOSFET: normally ON, needs VGS to turn OFF."}
+    ]
+  }
+];
+
+// ===== STATE =====
+let currentChapter = 0;
+let userAnswers = {};  // {chIdx_qIdx: selectedOption}
+let score = {correct: 0, total: 0};
+let bookmarks = JSON.parse(localStorage.getItem('bee_bookmarks') || '{}');
+let darkMode = localStorage.getItem('bee_dark') === 'true';
+
+// ===== INIT =====
+function init() {
+  if (darkMode) document.body.classList.add('dark');
+  renderChapters();
+  updateScore();
+  updateProgress();
+  
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backTop');
+    if (window.scrollY > 300) btn.classList.add('show');
+    else btn.classList.remove('show');
+  });
+}
+
+function renderChapters() {
+  const container = document.getElementById('chaptersContainer');
+  let html = '';
+  chapters.forEach((ch, ci) => {
+    html += `<section class="chapter-section ${ci===0?'active':''}" id="ch${ci}">`;
+    html += `<h2 class="chapter-title">${ch.title}</h2>`;
+    html += `<p class="chapter-desc">${ch.desc}</p>`;
+    html += `<div class="chapter-actions">`;
+    html += `<button class="toolbar-btn primary" onclick="showChAnswers(${ci})">👁 Show All Answers</button>`;
+    html += `<button class="toolbar-btn outline" onclick="hideChAnswers(${ci})">🙈 Hide All Answers</button>`;
+    html += `<button class="toolbar-btn ghost" onclick="resetCh(${ci})">🔄 Reset Chapter</button>`;
+    html += `</div>`;
+    ch.questions.forEach((mq, qi) => {
+      const key = ci+'_'+qi;
+      const isBookmarked = bookmarks[key];
+      html += `<div class="mcq-card ${isBookmarked?'bookmarked':''}" id="mcq${key}" data-ch="${ci}" data-qi="${qi}">`;
+      html += `<div class="mcq-header">`;
+      html += `<span class="q-number">Q${qi+1}</span>`;
+      html += `<button class="bookmark-btn ${isBookmarked?'active':''}" onclick="toggleBookmark(${ci},${qi})" title="Bookmark">★</button>`;
+      html += `</div>`;
+      html += `<div class="q-text">${mq.q}</div>`;
+      html += `<ul class="options-list">`;
+      const letters = ['a','b','c','d'];
+      mq.o.forEach((opt, oi) => {
+        const sel = userAnswers[key] === oi;
+        html += `<li class="option-item ${sel?'selected':''}" onclick="selectOption(${ci},${qi},${oi})" data-key="${key}" data-oi="${oi}">`;
+        html += `<span class="option-letter">${letters[oi]})</span>`;
+        html += `<span>${opt}</span>`;
+        html += `</li>`;
+      });
+      html += `</ul>`;
+      html += `<div class="answer-section" id="ans${key}">`;
+      html += `<span class="answer-label">Answer: ${letters[mq.a]}) ${mq.o[mq.a]}</span>`;
+      html += `<div class="explanation">💡 ${mq.e}</div>`;
+      html += `</div>`;
+      html += `</div>`;
+    });
+    html += `</section>`;
+  });
+  container.innerHTML = html;
+}
+
+// ===== NAVIGATION =====
+function switchChapter(idx) {
+  currentChapter = idx;
+  document.querySelectorAll('.chapter-section').forEach((s,i) => {
+    s.classList.toggle('active', i===idx);
+  });
+  document.querySelectorAll('.ch-tab').forEach((t,i) => {
+    t.classList.toggle('active', i===idx);
+  });
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===== OPTION SELECT =====
+function selectOption(ci, qi, oi) {
+  const key = ci+'_'+qi;
+  const mq = chapters[ci].questions[qi];
+  
+  // If already answered, do nothing
+  if (userAnswers[key] !== undefined) return;
+  
+  userAnswers[key] = oi;
+  const isCorrect = oi === mq.a;
+  
+  if (isCorrect) score.correct++;
+  score.total++;
+  
+  // Update UI
+  const card = document.getElementById('mcq'+key);
+  const options = card.querySelectorAll('.option-item');
+  
+  options.forEach((opt, i) => {
+    opt.onclick = null; // disable further clicks
+    if (i === mq.a) opt.classList.add('correct-opt');
+    if (i === oi && !isCorrect) opt.classList.add('wrong-opt');
+    if (i === oi) opt.classList.add('selected');
+  });
+  
+  card.classList.add(isCorrect ? 'correct' : 'wrong');
+  
+  // Show answer
+  document.getElementById('ans'+key).classList.add('show');
+  
+  updateScore();
+  updateProgress();
+}
+
+// ===== SCORE =====
+function updateScore() {
+  document.getElementById('scoreCorrect').textContent = score.correct;
+  document.getElementById('scoreTotal').textContent = score.total;
+}
+
+function updateProgress() {
+  const totalQ = chapters.reduce((s, c) => s + c.questions.length, 0);
+  const pct = totalQ > 0 ? (score.total / totalQ * 100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+// ===== SHOW/HIDE ANSWERS =====
+function showAllAnswers() {
+  document.querySelectorAll('.answer-section').forEach(a => a.classList.add('show'));
+}
+function hideAllAnswers() {
+  document.querySelectorAll('.answer-section').forEach(a => a.classList.remove('show'));
+}
+function showChAnswers(ci) {
+  const ch = document.getElementById('ch'+ci);
+  ch.querySelectorAll('.answer-section').forEach(a => a.classList.add('show'));
+}
+function hideChAnswers(ci) {
+  const ch = document.getElementById('ch'+ci);
+  ch.querySelectorAll('.answer-section').forEach(a => a.classList.remove('show'));
+}
+
+// ===== RESET =====
+function resetAll() {
+  if (!confirm('Reset all answers? Your progress will be lost.')) return;
+  userAnswers = {};
+  score = {correct: 0, total: 0};
+  renderChapters();
+  updateScore();
+  updateProgress();
+}
+function resetCh(ci) {
+  const ch = chapters[ci];
+  ch.questions.forEach((mq, qi) => {
+    delete userAnswers[ci+'_'+qi];
+  });
+  // Recalculate score
+  score = {correct: 0, total: 0};
+  Object.keys(userAnswers).forEach(key => {
+    const [ci2, qi2] = key.split('_').map(Number);
+    const mq2 = chapters[ci2].questions[qi2];
+    score.total++;
+    if (userAnswers[key] === mq2.a) score.correct++;
+  });
+  renderChapters();
+  updateScore();
+  updateProgress();
+}
+
+// ===== DARK MODE =====
+function toggleDark() {
+  darkMode = !darkMode;
+  document.body.classList.toggle('dark', darkMode);
+  localStorage.setItem('bee_dark', darkMode);
+}
+
+// ===== BOOKMARK =====
+function toggleBookmark(ci, qi) {
+  const key = ci+'_'+qi;
+  bookmarks[key] = !bookmarks[key];
+  if (!bookmarks[key]) delete bookmarks[key];
+  localStorage.setItem('bee_bookmarks', JSON.stringify(bookmarks));
+  const card = document.getElementById('mcq'+key);
+  card.classList.toggle('bookmarked', !!bookmarks[key]);
+  card.querySelector('.bookmark-btn').classList.toggle('active', !!bookmarks[key]);
+}
+
+// ===== SEARCH =====
+function searchQuestions(term) {
+  term = term.toLowerCase().trim();
+  document.querySelectorAll('.mcq-card').forEach(card => {
+    const text = card.querySelector('.q-text').textContent.toLowerCase();
+    const opts = card.querySelector('.options-list').textContent.toLowerCase();
+    card.style.display = (term === '' || text.includes(term) || opts.includes(term)) ? '' : 'none';
+  });
+}
+
+// ===== INIT ON LOAD =====
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
